@@ -1,0 +1,323 @@
+html
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Copa do Mundo 2026 - Panini & iFood</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        /* RESET TOTAL PARA ELIMINAR REBARBAS DE NAVEGADOR */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Inter', sans-serif;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        html, body {
+            width: 100%;
+            background-color: #f7f9fc;
+            color: #1e293b;
+        }
+
+        .app-container {
+            display: flex;
+            flex-direction: column;
+            width: 100%;
+            max-width: 500px; /* Alinhamento perfeito estilo mobile */
+            margin: 0 auto;
+            background: #ffffff;
+            min-height: 100vh;
+            box-shadow: 0 0 20px rgba(0,0,0,0.05);
+        }
+
+        /* HEADER ESCURO COM AS LOGOS - COMEÇA DIRETO AQUI (SEM HORA/BATERIA) */
+        header {
+            background-color: #1c2430;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 0 16px;
+            height: 65px;
+            flex-shrink: 0;
+        }
+
+        .logo-panini {
+            height: 38px;
+            width: auto;
+        }
+
+        .logo-ifood {
+            height: 28px;
+            fill: #ea1d2c;
+        }
+
+        /* CONTEÚDO PRINCIPAL DA PÁGINA */
+        main {
+            padding: 20px 16px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        .product-title {
+            font-size: 1.4rem;
+            font-weight: 800;
+            text-align: center;
+            color: #1e293b;
+            margin-bottom: 20px;
+            line-height: 1.2;
+        }
+
+        /* BOX DA VITRINE CENTRAL */
+        .display-box {
+            border: 1px solid #e2e8f0;
+            border-radius: 8px;
+            width: 100%;
+            padding: 20px 12px;
+            text-align: center;
+            margin-bottom: 20px;
+            background: #ffffff;
+        }
+
+        .selection-subtitle {
+            font-size: 0.75rem;
+            font-weight: 800;
+            letter-spacing: 1px;
+            color: #000000;
+            text-transform: uppercase;
+            margin-bottom: 2px;
+        }
+
+        .selection-main-title {
+            font-size: 1.1rem;
+            font-weight: 800;
+            color: #000000;
+            margin-bottom: 20px;
+        }
+
+        .main-product-img {
+            max-width: 90%;
+            height: auto;
+            object-fit: contain;
+            transition: transform 0.15s ease, opacity 0.15s ease;
+        }
+
+        /* GRID DOS 4 QUADRADINHOS COM PREÇOS CORRIGIDOS (,99) */
+        .options-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 8px;
+            width: 100%;
+            margin-bottom: 20px;
+        }
+
+        .option-card {
+            background: #ffffff;
+            border: 1px solid #cbd5e1;
+            border-radius: 8px;
+            padding: 10px 4px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: space-between;
+            cursor: pointer;
+            text-align: center;
+            min-height: 95px;
+            transition: all 0.2s ease;
+        }
+
+        /* Destaque do quadrado selecionado (Combo 50) */
+        .option-card.selected {
+            border: 2px solid #eab308; /* Borda dourada/amarelada igual ao print */
+            box-shadow: 0 0 8px rgba(234, 179, 8, 0.2);
+        }
+
+        .option-thumb {
+            height: 35px;
+            object-fit: contain;
+            margin-bottom: 6px;
+        }
+
+        .option-label {
+            font-size: 0.65rem;
+            font-weight: 700;
+            color: #000000;
+            line-height: 1.2;
+        }
+
+        .option-price {
+            font-size: 0.7rem;
+            font-weight: 800;
+            color: #000000;
+            margin-top: 4px;
+            white-space: nowrap;
+        }
+
+        /* BOTÃO DE COMPRA ESTILO IFOOD */
+        .cta-button {
+            width: 100%;
+            background-color: #ea1d2c;
+            color: #ffffff;
+            border: none;
+            border-radius: 8px;
+            height: 55px;
+            font-size: 1.05rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            cursor: pointer;
+            margin-bottom: 24px;
+        }
+
+        .cta-button:active {
+            transform: scale(0.99);
+            background-color: #d91826;
+        }
+
+        .timer-icon {
+            width: 20px;
+            height: 20px;
+            fill: currentColor;
+        }
+
+        /* TEXTO DE APOIO / BIOGRAFIA */
+        .partnership-text {
+            font-size: 0.88rem;
+            line-height: 1.45;
+            color: #000000;
+            text-align: left;
+            margin-bottom: 24px;
+        }
+
+        /* RODAPÉ CINZA - ÚLTIMO ELEMENTO DA PÁGINA (SEM BARRA DE LINK ABAIXO) */
+        footer {
+            background-color: #f1f5f9;
+            border-top: 1px solid #e2e8f0;
+            padding: 16px;
+            font-size: 0.7rem;
+            color: #334155;
+            line-height: 1.5;
+            text-align: left;
+            width: 100%;
+        }
+
+        footer p {
+            margin-bottom: 12px;
+        }
+
+        footer p:last-child {
+            margin-bottom: 0;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="app-container">
+        
+        <!-- HEADER COM AS LOGOS -->
+        <header>
+            <img src="https://images.tcdn.com.br/img/img_prod/738330/1601397022_panini-logo.png" alt="Panini" class="logo-panini">
+            <svg class="logo-ifood" viewBox="0 0 100 45">
+                <path d="M11.2,34.4c0,3.3-2.6,6-5.8,6S2,37.1,2,33.9c0-2.4,1.4-4.5,3.4-5.4l2.4,5C8,33.6,8.2,33.8,8.5,34C8.9,34.3,9.4,34.4,9.9,34.4C10.7,34.4,11.2,34.4,11.2,34.4z M98,12.2c-1.5,0-2.9,0.5-4,1.4c-1-1-2.4-1.5-4-1.5c-2.4,0-4.5,1.4-5.4,3.4c-0.9-2-3-3.4-5.4-3.4c-2.4,0-4.5,1.4-5.4,3.4c-0.9-2-3-3.4-5.4-3.4c-3.2,0-5.8,2.7-5.8,6v16.1h7.8V21.1c0-1.1,0.9-2,2-2s2,0.9,2,2v13.3h7.8V21.1c0-1.1,0.9-2,2-2s2,0.9,2,2v13.3h7.8V21.1c0-1.1,0.9-2,2-2s2,0.9,2,2v13.3H98V18.2C98,14.9,95.3,12.2,98,12.2z M45.8,12.2c-6.1,0-11.1,5-11.1,11.1c0,6.1,5,11.1,11.1,11.1s11.1-5,11.1-11.1C56.9,17.2,51.9,12.2,45.8,12.2z M45.8,27c-1.9,0-3.4-1.5-3.4-3.4c0-1.9,1.5-3.4,3.4-3.4s3.4,1.5,3.4,3.4C49.2,25.5,47.7,27,45.8,27z" fill="#ea1d2c"/>
+                <path d="M14.5,4.7C6.5,4.7,0,11.2,0,19.2s6.5,14.5,14.5,14.5s14.5-6.5,14.5-14.5S22.5,4.7,14.5,4.7z M14.5,27c-4.3,0-7.8-3.5-7.8-7.8s3.5-7.8,7.8-7.8s7.8,3.5,7.8,7.8S18.8,27,14.5,27z" fill="#ea1d2c"/>
+            </svg>
+        </header>
+
+        <main>
+            <!-- TÍTULO PRINCIPAL -->
+            <h1 class="product-title">Copa do Mundo 2026 - Compre seus Envelopes Agora no iFood!</h1>
+
+            <!-- VITRINE EM DESTAQUE -->
+            <div class="display-box">
+                <div class="selection-subtitle">Seleção:</div>
+                <div class="selection-main-title" id="product-title">ÁLBUM CAPA DURA + 50 ENVELOPES (BRINDE)</div>
+                <img src="https://i.postimg.cc/mDCHY88Z/album-50.png" alt="Produto" class="main-product-img" id="main-product-image">
+            </div>
+
+            <!-- OPÇÕES COM OS VALORES DE ,99 -->
+            <div class="options-grid">
+                <!-- 10 Pacotinhos -->
+                <div class="option-card" onclick="selectOption(1, 'ÁLBUM OU PRODUTO - 10 PACOTINHOS', 'https://i.postimg.cc/pT37r6fX/pack-10.png', '10 Pacotinhos (R$ 34,99)')" id="opt-1">
+                    <img src="https://i.postimg.cc/pT37r6fX/pack-10.png" class="option-thumb" alt="10 packs">
+                    <div class="option-label">10 pacotinhos</div>
+                    <div class="option-price">R$ 34,99</div>
+                </div>
+                <!-- 20 Pacotinhos -->
+                <div class="option-card" onclick="selectOption(2, '20 PACOTINHOS DE FIGURINHAS', 'https://i.postimg.cc/wT78m6m5/pack-20.png', '20 Pacotinhos (R$ 69,99)')" id="opt-2">
+                    <img src="https://i.postimg.cc/wT78m6m5/pack-20.png" class="option-thumb" alt="20 packs">
+                    <div class="option-label">20 pacotinhos</div>
+                    <div class="option-price">R$ 69,99</div>
+                </div>
+                <!-- 30 Pacotinhos -->
+                <div class="option-card" onclick="selectOption(3, '30 PACOTINHOS DE FIGURINHAS', 'https://i.postimg.cc/gJ0zXbY8/pack-30.png', '30 Pacotinhos (R$ 104,99)')" id="opt-3">
+                    <img src="https://i.postimg.cc/gJ0zXbY8/pack-30.png" class="option-thumb" alt="30 packs">
+                    <div class="option-label">30 pacotinhos</div>
+                    <div class="option-price">R$ 104,99</div>
+                </div>
+                <!-- 50 + Álbum (Selecionado Inicialmente) -->
+                <div class="option-card selected" onclick="selectOption(4, 'ÁLBUM CAPA DURA + 50 ENVELOPES (BRINDE)', 'https://i.postimg.cc/mDCHY88Z/album-50.png', 'Combo 50 + Álbum (R$ 174,99)')" id="opt-4">
+                    <img src="https://i.postimg.cc/mDCHY88Z/album-50.png" class="option-thumb" alt="50 + Album">
+                    <div class="option-label">50+ album capa dura (BRINDE)</div>
+                    <div class="option-price">R$ 174,99</div>
+                </div>
+            </div>
+
+            <!-- BOTÃO DE COMPRA -->
+            <button class="cta-button" onclick="executePurchase()">
+                <svg class="timer-icon" viewBox="0 0 24 24">
+                    <path d="M12 20c4.42 0 8-3.58 8-8s-3.58-8-8-8-8 3.58-8 8 3.58 8 8 8m0-18c5.52 0 10 4.48 10 10s-4.48 10-10 10S2 17.52 2 12 6.48 2 12 2m1 5v5l4.25 2.52-.75 1.23L11.5 13V7h1.5z"/>
+                </svg>
+                COMPRE AGORA E RECEBA EM ATÉ 1 HORA
+            </button>
+
+            <!-- BIOGRAFIA COMPLETA -->
+            <p class="partnership-text">
+                🏆 <strong>Coleção Oficial Panini Copa do Mundo 2026.</strong> A parceria exclusiva Panini e iFood traz para você o maior espetáculo da terra! Garanta seu kit e complete seu álbum. Limitado a 3 kits por CPF. Nas principais capitais, sua entrega iFood chega em <strong>ATÉ 1 HORA!</strong> Comece a colar agora!
+            </p>
+        </main>
+
+        <!-- RODAPÉ INSTITUCIONAL (FIM DA PÁGINA - SEM EMBED OU LINKS DE NAVEGADOR EXTERNOS) -->
+        <footer>
+            <p>Panini Brasil Ltda. - CNPJ 58.732.058/0001-00. Sede: Alameda Caiapós, 425, Tamboré, CEP: 06460-110, Barueri, SP.</p>
+            <p>Política de Privacidade | Termos e Condições | Fale Conosco: fone (11) 4133-0196 | e-mail atendimento.brasil@panini.com.br. Todos os direitos reservados. Procon-SP</p>
+        </footer>
+
+    </div>
+
+    <!-- JAVASCRIPT DE SELEÇÃO E REDIRECIONAMENTO -->
+    <script>
+        let itemSelecionado = "Combo 50 + Álbum (R$ 174,99)";
+
+        function selectOption(id, titleText, imgSrc, nomeProduto) {
+            itemSelecionado = nomeProduto;
+
+            document.querySelectorAll('.option-card').forEach(card => {
+                card.classList.remove('selected');
+            });
+            
+            document.getElementById('opt-' + id).classList.add('selected');
+            
+            const mainImg = document.getElementById('main-product-image');
+            mainImg.style.opacity = '0.3';
+            
+            setTimeout(() => {
+                mainImg.src = imgSrc;
+                document.getElementById('product-title').innerText = titleText;
+                mainImg.style.opacity = '1';
+            }, 100);
+        }
+
+        function executePurchase() {
+            alert('Item confirmado: ' + itemSelecionado + '\nRedirecionando para o checkout de pagamento...');
+            // Altere o link abaixo para o redirecionamento final da sua campanha
+            window.location.href = "https://ifood.com.br/panini-copa2026";
+        }
+    </script>
+</body>
+</html>
